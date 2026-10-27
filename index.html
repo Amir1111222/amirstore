@@ -261,7 +261,6 @@
             font-size: 1.2em; border-right: 4px solid #00d2ff;
             padding-right: 12px; margin-bottom: 15px; color: #00d2ff;
         }
-        #section-luxury .section-title { color: #ff66aa; border-right-color: #ff66aa; }
 
         .products-grid {
             display: flex; gap: 18px;
@@ -333,16 +332,20 @@
             cursor: pointer; color: white; font-family: inherit;
         }
 
-        .card.luxury-card { border-top: 4px solid #ff66aa; background: linear-gradient(145deg, rgba(255,102,170,0.15), rgba(15,45,40,0.95)); }
         .card.bestseller-card { border-top: 4px solid #f9c74f; background: linear-gradient(145deg, rgba(249,199,79,0.15), rgba(15,45,40,0.95)); }
-        .card.cucurella-card { border-top: 4px solid #00d2ff; background: linear-gradient(145deg, rgba(0,210,255,0.15), rgba(15,45,40,0.95)); }
-        .card.cucurella-premium-card { border-top: 4px solid #9d4edd; background: linear-gradient(145deg, rgba(157,78,221,0.15), rgba(15,45,40,0.95)); }
         .card.new-offer-card { border-top: 4px solid #00d2ff; background: linear-gradient(145deg, rgba(0,210,255,0.15), rgba(15,45,40,0.95)); }
         .card.special-offer-card { border-top: 4px solid #f9844a; background: linear-gradient(145deg, rgba(249,132,74,0.15), rgba(15,45,40,0.95)); }
         .card.upgrade-card { border-top: 4px solid #20c997; background: linear-gradient(145deg, rgba(32,201,151,0.15), rgba(15,45,40,0.95)); }
         .card.fc-card, .card.fc-normal-card { border-top: 4px solid #667eea; background: linear-gradient(145deg, rgba(102,126,234,0.15), rgba(15,45,40,0.95)); }
         .card.daily-booster-card { border-top: 4px solid #ffb700; background: linear-gradient(145deg, rgba(255,183,0,0.15), rgba(15,45,40,0.95)); }
         .card.monthly-card { border-top: 4px solid #00b894; background: linear-gradient(145deg, rgba(0,184,148,0.15), rgba(15,45,40,0.95)); }
+        .card.dembele-card { border-top: 4px solid #00d2ff; background: linear-gradient(145deg, rgba(0,210,255,0.15), rgba(15,45,40,0.95)); }
+        .card.dembele-premium-card { border-top: 4px solid #9d4edd; background: linear-gradient(145deg, rgba(157,78,221,0.15), rgba(15,45,40,0.95)); }
+
+        .empty-section-msg {
+            text-align: center; padding: 40px 20px;
+            color: #888; width: 100%; font-size: 14px;
+        }
 
         .order-form {
             background: rgba(0,0,0,0.5); padding: 20px 16px;
@@ -634,7 +637,6 @@
             <div class="nav-buttons">
                 <button class="nav-btn" onclick="scrollToSection('section-first')">🎫 جديد</button>
                 <button class="nav-btn" onclick="scrollToSection('section-special-offers')">🔥 مميزة</button>
-                <button class="nav-btn" onclick="scrollToSection('section-luxury')">💎 فاخرة</button>
                 <button class="nav-btn" onclick="scrollToSection('section-services')">⚔️ خدمات</button>
                 <button class="nav-btn" onclick="scrollToSection('section-tots')">🌟 خاصة</button>
                 <button class="nav-btn" onclick="scrollToSection('section-bestsellers')">🏆 الأكثر</button>
@@ -677,11 +679,6 @@
     <div id="section-special-offers" class="section">
         <div class="section-title">🔥 عروض مميزة</div>
         <div class="products-grid" id="specialOffersGrid"></div>
-    </div>
-
-    <div id="section-luxury" class="section">
-        <div class="section-title">💎 قسائم فاخرة</div>
-        <div class="products-grid" id="luxuryVouchersGrid"></div>
     </div>
 
     <div id="section-services" class="section">
@@ -793,10 +790,6 @@
 
         // ===== البيانات =====
         const specialOffers = [
-            { id: 2001, name: "7500 FC POINTS", desc: "عرض حصري", image: "https://i.ibb.co/tPL96xfR/fc-points7500-jpg.jpg", type: "special-offer", prices: { USD: 50, EUR: 48, TRY: 2356.8, ILS: 201.6, JOD: 42, SAR: 192, QAR: 192, AED: 192, IQD: 81600, SYP: 7680, USDT: 57.6, ITUNES: 60 } },
-            { id: 2002, name: "10000 FC POINTS", desc: "عرض حصري", image: "https://i.ibb.co/WvMhLGxv/fc-points10000-jpg.jpg", type: "special-offer", prices: { USD: 47, EUR: 45, TRY: 2137.5, ILS: 189, JOD: 35.1, SAR: 180, QAR: 180, AED: 180, IQD: 76500, SYP: 7200, USDT: 54, ITUNES: 56.25 } },
-            { id: 2003, name: "15000 FC POINTS", desc: "عرض حصري", image: "https://i.ibb.co/LDVzBS9N/fc-points15000-jpg.jpg", type: "special-offer", prices: { USD: 90, EUR: 90, TRY: 4275, ILS: 378, JOD: 70.2, SAR: 360, QAR: 360, AED: 360, IQD: 153000, SYP: 14400, USDT: 108, ITUNES: 112.5 } },
-            { id: 2007, name: "140,000 جوهرة", desc: "شحن مباشر", image: "https://i.ibb.co/F4vFHRBk/Jewels-140000-jpg.jpg", type: "special-offer", prices: { USD: 72, EUR: 60, TRY: 2946, ILS: 252, JOD: 52.5, SAR: 240, QAR: 240, AED: 240, IQD: 102000, SYP: 9600, USDT: 72, ITUNES: 75 } },
             { id: 2008, name: "الامداد الشهري", desc: "جواهر يومية", image: "https://i.ibb.co/N2zTXFfk/Monthly-supply-jpg.jpg", type: "monthly", prices: { USD: 10, EUR: 8, TRY: 392.8, ILS: 35, JOD: 7, SAR: 35, QAR: 35, AED: 35, IQD: 16200, SYP: 1280, USDT: 10, ITUNES: 10 } }
         ];
 
@@ -805,76 +798,21 @@
             { id: 3, name: "نمط هجوم تنافسي", prices: { USD: 20, EUR: 25, TRY: 850, ILS: 105, JOD: 19.5, SAR: 100, QAR: 100, AED: 100, IQD: 42500, SYP: 3200, USDT: 20, ITUNES: 25 }, category: "خدمات", image: "https://i.ibb.co/zWRRG3XF/Competitive-attack-jpg.jpg", type: "new-offer" },
             { id: 4, name: "مدير فني", prices: { USD: 20, EUR: 25, TRY: 850, ILS: 105, JOD: 19.5, SAR: 100, QAR: 100, AED: 100, IQD: 42500, SYP: 3200, USDT: 20, ITUNES: 25 }, category: "خدمات", image: "https://i.ibb.co/rfN8WHhB/Technical-Director-jpg.jpg", type: "new-offer" },
             { id: 7, name: "1700 ترقية تصنيف", prices: { USD: 12, EUR: 10, TRY: 475, ILS: 42, JOD: 8, SAR: 40, QAR: 40, AED: 40, IQD: 17000, SYP: 1600, USDT: 12, ITUNES: 12.5 }, category: "عروض خاصة", image: "https://i.ibb.co/Kx20DxgQ/upgrade1700-jpg.jpg", type: "upgrade" },
-            { id: 44, name: "تصريح CUCURELLA", desc: "خصم مع جوائز فخمة", prices: { USD: 12, EUR: 10, TRY: 491, ILS: 42, JOD: 8.75, SAR: 40, QAR: 40, AED: 40, IQD: 17000, SYP: 1660, USDT: 12, ITUNES: 12.5 }, category: "عروض خاصة", image: "https://i.ibb.co/fY6r2C05/CUCURELLA-starpass.jpg", type: "cucurella" },
-            { id: 45, name: "تصريح CUCURELLA مميز", desc: "تاخد 6000 نقطة تصريح لفتح التصريح فوراً بدون مهام", prices: { USD: 24, EUR: 20, TRY: 982, ILS: 84, JOD: 17.5, SAR: 80, QAR: 80, AED: 80, IQD: 34000, SYP: 3320, USDT: 24, ITUNES: 25 }, category: "عروض خاصة", image: "https://i.ibb.co/fY6r2C05/CUCURELLA-starpass.jpg", type: "cucurella-premium" },
+            { id: 47, name: "تصريح نجم Dembele", desc: "خصم مع جوائز فخمة", prices: { USD: 12, EUR: 10, TRY: 491, ILS: 42, JOD: 8.75, SAR: 40, QAR: 40, AED: 40, IQD: 17000, SYP: 1750, USDT: 12, ITUNES: 12.5 }, category: "عروض خاصة", image: "https://i.ibb.co/7NJJwdSK/Dembele.jpg", type: "dembele" },
+            { id: 48, name: "تصريح نجم Dembele مميز", desc: "تاخد 6000 نقطة تصريح لفتح التصريح فوراً بدون مهام", prices: { USD: 24, EUR: 20, TRY: 982, ILS: 84, JOD: 17.5, SAR: 80, QAR: 80, AED: 80, IQD: 34000, SYP: 3500, USDT: 24, ITUNES: 25 }, category: "عروض خاصة", image: "https://i.ibb.co/7NJJwdSK/Dembele.jpg", type: "dembele-premium" },
             { id: 46, name: "معزز يومي", desc: "700 FC + درافت", prices: { USD: 6, EUR: 5, TRY: 245.5, ILS: 21, JOD: 4, SAR: 20, QAR: 20, AED: 20, IQD: 8500, SYP: 800, USDT: 6, ITUNES: 6.25 }, category: "عروض خاصة", image: "https://i.ibb.co/4nfR3GKT/Daily-booster-jpg.jpg", type: "daily-booster" },
             { id: 8, name: "1000 FC X2", prices: { USD: 6, EUR: 5, TRY: 245.5, ILS: 21, JOD: 4.38, SAR: 20, QAR: 20, AED: 20, IQD: 8500, SYP: 800, USDT: 6, ITUNES: 6.25 }, category: "FCX2", image: "https://i.ibb.co/zVDnqBfG/fc-points1000-jpg.jpg", type: "fc" },
             { id: 9, name: "2000 FC X2", prices: { USD: 12, EUR: 10, TRY: 491, ILS: 42, JOD: 8.75, SAR: 40, QAR: 40, AED: 40, IQD: 17000, SYP: 1600, USDT: 12, ITUNES: 12.5 }, category: "FCX2", image: "https://i.ibb.co/3YG9hBdz/fc-points2000-jpg.jpg", type: "fc" },
             { id: 10, name: "4000 FC X2", prices: { USD: 24, EUR: 20, TRY: 982, ILS: 84, JOD: 17.5, SAR: 80, QAR: 80, AED: 80, IQD: 34000, SYP: 3200, USDT: 24, ITUNES: 25 }, category: "FCX2", image: "https://i.ibb.co/Ymvt8r9/fc-points4000-jpg.jpg", type: "fc" },
             { id: 11, name: "10000 FC X2", prices: { USD: 50, EUR: 50, TRY: 2455, ILS: 210, JOD: 43.75, SAR: 200, QAR: 200, AED: 200, IQD: 85000, SYP: 8000, USDT: 60, ITUNES: 62.5 }, category: "FCX2", image: "https://i.ibb.co/QFqh7FWB/fc-points10000-jpg.jpg", type: "fc" },
-            { id: 15, name: "750 FC", prices: { USD: 6, EUR: 5, TRY: 245.5, ILS: 21, JOD: 4.38, SAR: 20, QAR: 20, AED: 20, IQD: 8500, SYP: 800, USDT: 6, ITUNES: 6.25 }, category: "FC", image: "https://i.ibb.co/FLff4WzY/fc-points750-jpg.jpg", type: "fc-normal" },
-            { id: 16, name: "1500 FC", prices: { USD: 12, EUR: 10, TRY: 491, ILS: 42, JOD: 8.75, SAR: 40, QAR: 40, AED: 40, IQD: 17000, SYP: 1600, USDT: 12, ITUNES: 12.5 }, category: "FC", image: "https://i.ibb.co/7xFnXqdt/fc-points1500-jpg.jpg", type: "fc-normal" },
-            { id: 17, name: "3000 FC", prices: { USD: 24, EUR: 20, TRY: 982, ILS: 84, JOD: 17.5, SAR: 80, QAR: 80, AED: 80, IQD: 34000, SYP: 3200, USDT: 24, ITUNES: 25 }, category: "FC", image: "https://i.ibb.co/n207hrx/fc-points3000-jpg.jpg", type: "fc-normal" },
-            { id: 18, name: "7500 FC", prices: { USD: 50, EUR: 50, TRY: 2455, ILS: 210, JOD: 43.75, SAR: 200, QAR: 200, AED: 200, IQD: 85000, SYP: 8000, USDT: 60, ITUNES: 62.5 }, category: "FC", image: "https://i.ibb.co/DPjhswn4/fc-points7500-jpg.jpg", type: "fc-normal" }
-        ];
-
-        const luxuryVouchers = [
-            { id: 5001, name: "20 قسيمة فاخرة + 3000 قطعة النجم", desc: "خصم مميز", image: "https://i.ibb.co/LhvzGCnW/20-luxury-vouchers-3000-star-items.jpg", type: "luxury", prices: { USD: 30, EUR: 25, TRY: 1227.5, ILS: 105, JOD: 21.88, SAR: 100, QAR: 100, AED: 100, IQD: 42500, SYP: 4000, USDT: 30, ITUNES: 31.25 } },
-            { id: 5002, name: "10 قسائم فاخرة", desc: "خصم fc", image: "https://i.ibb.co/n85pf7bZ/10-luxury-vouchers.jpg", type: "luxury", prices: { USD: 18, EUR: 15, TRY: 736.5, ILS: 63, JOD: 13.13, SAR: 60, QAR: 60, AED: 60, IQD: 25500, SYP: 2400, USDT: 18, ITUNES: 18.75 } },
-            { id: 5003, name: "20 قسيمة فاخرة", desc: "خصم fc مميز", image: "https://i.ibb.co/1GdJ6fD3/20-luxury-vouchers.jpg", type: "luxury", prices: { USD: 36, EUR: 30, TRY: 1473, ILS: 126, JOD: 26.25, SAR: 120, QAR: 120, AED: 120, IQD: 51000, SYP: 4800, USDT: 36, ITUNES: 37.5 } },
-            { id: 5004, name: "30 قسيمة فاخرة", desc: "خصم fc", image: "https://i.ibb.co/b5WwxH4Y/30-luxury-vouchers.jpg", type: "luxury", prices: { USD: 54, EUR: 45, TRY: 2209.5, ILS: 189, JOD: 39.38, SAR: 120, QAR: 120, AED: 120, IQD: 51000, SYP: 7200, USDT: 54, ITUNES: 56.25 } },
-            { id: 5005, name: "50 قسيمة فاخرة", desc: "خصم مميز", image: "https://i.ibb.co/DD38D5Mh/50-luxury-vouchers.jpg", type: "luxury", prices: { USD: 60, EUR: 60, TRY: 2946, ILS: 252, JOD: 52.5, SAR: 240, QAR: 240, AED: 240, IQD: 102000, SYP: 9600, USDT: 72, ITUNES: 75 } }
+            { id: 19, name: "2 قسائم سحب + 500 FC", desc: "عرض FC مميز", prices: { USD: 6.25, EUR: 5, TRY: 245.5, ILS: 21, JOD: 4.38, SAR: 20, QAR: 20, AED: 20, IQD: 8500, SYP: 875, USDT: 6, ITUNES: 6.25 }, category: "FC", image: "https://i.ibb.co/20cvrrKy/500-fc.jpg", type: "fc-normal" },
+            { id: 20, name: "3 سحبات + 1000 FC", desc: "عرض FC مميز", prices: { USD: 12, EUR: 10, TRY: 491, ILS: 42, JOD: 8.75, SAR: 40, QAR: 40, AED: 40, IQD: 17000, SYP: 1750, USDT: 12, ITUNES: 12.5 }, category: "FC", image: "https://i.ibb.co/W4SfrKJ9/1000-fc.jpg", type: "fc-normal" },
+            { id: 21, name: "6 قسايم سحب + 2000 FC", desc: "عرض FC مميز", prices: { USD: 24, EUR: 20, TRY: 982, ILS: 84, JOD: 17.5, SAR: 80, QAR: 80, AED: 80, IQD: 34000, SYP: 3500, USDT: 24, ITUNES: 25 }, category: "FC", image: "https://i.ibb.co/1Fs7ZBQ/2000-fc.jpg", type: "fc-normal" },
+            { id: 22, name: "15 قسايم سحب + 5000 FC", desc: "عرض FC مميز", prices: { USD: 50, EUR: 50, TRY: 2455, ILS: 210, JOD: 43.75, SAR: 200, QAR: 200, AED: 200, IQD: 85000, SYP: 8750, USDT: 60, ITUNES: 62.5 }, category: "FC", image: "https://i.ibb.co/k2TYZtv8/5000fc.jpg", type: "fc-normal" },
+            { id: 23, name: "30 قسيمة سحب + 10000 FC", desc: "عرض FC مميز", prices: { USD: 100, EUR: 100, TRY: 4910, ILS: 420, JOD: 87.5, SAR: 400, QAR: 400, AED: 400, IQD: 170000, SYP: 17500, USDT: 120, ITUNES: 125 }, category: "FC", image: "https://i.ibb.co/SDL1Lx13/10000fc.jpg", type: "fc-normal" }
         ];
 
         const newOffers = [
-            {
-                id: 7001,
-                name: "10 قسيمة + لاعب من 119 إلى 121",
-                desc: "🎉 من حدث الذكرى السنوية",
-                image: "https://i.ibb.co/1JqgVXhb/Player-from-119-to-121-Anniversary.jpg",
-                type: "new-offer",
-                prices: { USD: 12, EUR: 10, TRY: 491, ILS: 42, JOD: 8.75, SAR: 40, QAR: 40, AED: 40, IQD: 17000, SYP: 1660, USDT: 12, ITUNES: 12.5 }
-            },
-            {
-                id: 7002,
-                name: "5 درافت + 500 ترقية تصنيف",
-                desc: "🎁 عرض خاص - درافت + ترقية",
-                image: "https://i.ibb.co/XrdJMC8k/5-Draft.jpg",
-                type: "new-offer",
-                prices: { USD: 3.6, EUR: 3, TRY: 147.3, ILS: 12.6, JOD: 2.63, SAR: 12, QAR: 12, AED: 12, IQD: 5100, SYP: 498, USDT: 3.6, ITUNES: 3.75 }
-            },
-            {
-                id: 7003,
-                name: "10 درافت",
-                desc: "🔥 عبوة درافت مميزة",
-                image: "https://i.ibb.co/1GqKQB2F/10Draft.jpg",
-                type: "new-offer",
-                prices: { USD: 12, EUR: 10, TRY: 491, ILS: 42, JOD: 8.75, SAR: 40, QAR: 40, AED: 40, IQD: 17000, SYP: 1660, USDT: 12, ITUNES: 12.5 }
-            },
-            {
-                id: 7004,
-                name: "20 درافت",
-                desc: "💎 عبوة درافت فاخرة",
-                image: "https://i.ibb.co/KjQDvw62/20Draft.jpg",
-                type: "new-offer",
-                prices: { USD: 24, EUR: 20, TRY: 982, ILS: 84, JOD: 17.5, SAR: 80, QAR: 80, AED: 80, IQD: 34000, SYP: 3320, USDT: 24, ITUNES: 25 }
-            },
-            {
-                id: 7005,
-                name: "30 درافت",
-                desc: "⭐ عرض ذهبي",
-                image: "https://i.ibb.co/JjT1SfTd/30Draft.jpg",
-                type: "new-offer",
-                prices: { USD: 30, EUR: 25, TRY: 1227.5, ILS: 105, JOD: 21.88, SAR: 100, QAR: 100, AED: 100, IQD: 42500, SYP: 4150, USDT: 30, ITUNES: 31.5 }
-            },
-            {
-                id: 7006,
-                name: "45 درافت",
-                desc: "👑 عرض ملكي - أفضل قيمة",
-                image: "https://i.ibb.co/5xgNkH0t/45Draft.jpg",
-                type: "new-offer",
-                prices: { USD: 44.4, EUR: 37, TRY: 1816.7, ILS: 155.4, JOD: 32.8, SAR: 148, QAR: 148, AED: 148, IQD: 62900, SYP: 6142, USDT: 44.4, ITUNES: 46.25 }
-            },
             {
                 id: 7007,
                 name: "🤖 الذكاء الاصطناعي Gemini",
@@ -885,12 +823,12 @@
             }
         ];
 
+        // قسم أفضل المبيعات
         const bestSellers = [
-            { id: 6001, name: "OKOCHA + 2 قسيمة سحب", desc: "🎁 عرض حصري", image: "https://i.ibb.co/Y7tyXWMb/OKOCHA.jpg", type: "bestseller", prices: { USD: 3, EUR: 2.5, TRY: 122.75, ILS: 10.5, JOD: 2.19, SAR: 10, QAR: 10, AED: 10, IQD: 4250, SYP: 415, USDT: 3, ITUNES: 3.13 } },
-            { id: 6002, name: "MORIENTES + 10 درافت", desc: "✨ خصم مميز", image: "https://i.ibb.co/8LQB5fqj/MORIENTES.jpg", type: "bestseller", prices: { USD: 6, EUR: 5, TRY: 245.5, ILS: 21, JOD: 4.38, SAR: 20, QAR: 20, AED: 20, IQD: 8500, SYP: 830, USDT: 6, ITUNES: 6.25 } },
-            { id: 6003, name: "LAHM + 10 درافت", desc: "✨ خصم مميز", image: "https://i.ibb.co/W4yLn8qX/LAHM.jpg", type: "bestseller", prices: { USD: 6, EUR: 5, TRY: 245.5, ILS: 21, JOD: 4.38, SAR: 20, QAR: 20, AED: 20, IQD: 8500, SYP: 830, USDT: 6, ITUNES: 6.25 } },
-            { id: 6004, name: "HAMSIK + 10 درافت", desc: "✨ خصومات مميزة", image: "https://i.ibb.co/qYfVbGS7/HAMSIK.jpg", type: "bestseller", prices: { USD: 6, EUR: 5, TRY: 245.5, ILS: 21, JOD: 4.38, SAR: 20, QAR: 20, AED: 20, IQD: 8500, SYP: 830, USDT: 6, ITUNES: 6.25 } },
-            { id: 6005, name: "عرض مميز جدا", desc: "خصم مميز", image: "https://i.ibb.co/hJQNtgRJ/A-very-special-offer.jpg", type: "bestseller", prices: { USD: 20.4, EUR: 17, TRY: 834.7, ILS: 71.4, JOD: 14.88, SAR: 68, QAR: 68, AED: 68, IQD: 28900, SYP: 2822, USDT: 20.4, ITUNES: 21.25 } }
+            { id: 6006, name: "10 قسايم سحب + BEST", desc: "🏆 عرض الأفضل", image: "https://i.ibb.co/BKnFZdzN/BEST.jpg", type: "bestseller", prices: { USD: 6, EUR: 5, TRY: 245.5, SYP: 875, ILS: 21, JOD: 4.38, IQD: 8500, SAR: 20, QAR: 20, AED: 20, USDT: 6, ITUNES: 6.25 } },
+            { id: 6007, name: "10 قسايم سحب + CARLES-PUYOL", desc: "🏆 عرض الأفضل", image: "https://i.ibb.co/VYntWmkw/CARLES-PUYOL.jpg", type: "bestseller", prices: { USD: 6, EUR: 5, TRY: 245.5, SYP: 875, ILS: 21, JOD: 4.38, IQD: 8500, SAR: 20, QAR: 20, AED: 20, USDT: 6, ITUNES: 6.25 } },
+            { id: 6008, name: "10 قسايم سحب + XABI-ALNSO", desc: "🏆 عرض الأفضل", image: "https://i.ibb.co/RTbqMfTq/XABI-ALNSO.jpg", type: "bestseller", prices: { USD: 6, EUR: 5, TRY: 245.5, SYP: 875, ILS: 21, JOD: 4.38, IQD: 8500, SAR: 20, QAR: 20, AED: 20, USDT: 6, ITUNES: 6.25 } },
+            { id: 6009, name: "2 قسايم سحب + PIRES", desc: "🏆 عرض الأفضل", image: "https://i.ibb.co/k2ZnQX3C/PIRES.jpg", type: "bestseller", prices: { USD: 2.4, EUR: 2, TRY: 98.2, SYP: 350, ILS: 8.4, JOD: 1.75, IQD: 3400, SAR: 8, QAR: 8, AED: 8, USDT: 2.4, ITUNES: 2.5 } }
         ];
 
         function formatPrice(price) {
@@ -901,7 +839,7 @@
         }
 
         function getAllProducts() {
-            return [...products, ...specialOffers, ...bestSellers, ...newOffers, ...luxuryVouchers];
+            return [...products, ...specialOffers, ...bestSellers, ...newOffers];
         }
 
         function findProductById(id) {
@@ -910,28 +848,23 @@
 
         function getBadgeText(product) {
             const customBadges = {
-                7001: '🎉 ذكرى سنوية',
-                7002: '🎁 عرض خاص',
-                7003: '🔥 درافت',
-                7004: '💎 درافت فاخر',
-                7005: '⭐ درافت ذهبي',
-                7006: '👑 درافت ملكي',
-                7007: '🤖 ذكاء اصطناعي'
+                7007: '🤖 ذكاء اصطناعي',
+                47: '🌟 تصريح نجم',
+                48: '⚡ فتح فوري'
             };
             if (customBadges[product.id]) return customBadges[product.id];
 
             const badges = {
-                'luxury': '💎 فاخرة',
                 'bestseller': '🏆 الأكثر مبيعاً',
-                'cucurella': '🌟 تصريح نجم',
-                'cucurella-premium': '⚡ فتح فوري',
                 'new-offer': '🎉 جديد',
                 'special-offer': '🔥 عرض مميز',
                 'upgrade': '⬆️ ترقية',
                 'fc': '⚡ X2',
                 'fc-normal': '⚽ FC',
                 'daily-booster': '🚀 معزز',
-                'monthly': '📅 شهري'
+                'monthly': '📅 شهري',
+                'dembele': '🌟 تصريح نجم',
+                'dembele-premium': '⚡ فتح فوري'
             };
             return badges[product.type] || '⭐ عرض خاص';
         }
@@ -979,20 +912,26 @@
             for (const cat in cats) {
                 const grid = document.getElementById(cats[cat]);
                 if (!grid) continue;
-                grid.innerHTML = products.filter(p => p.category === cat).map(buildCardHTML).join('');
+                const items = products.filter(p => p.category === cat);
+                if (items.length === 0) {
+                    grid.innerHTML = '<div class="empty-section-msg">لا توجد منتجات حالياً</div>';
+                } else {
+                    grid.innerHTML = items.map(buildCardHTML).join('');
+                }
             }
             const bsGrid = document.getElementById('bestsellersGrid');
-            if (bsGrid) bsGrid.innerHTML = bestSellers.map(buildCardHTML).join('');
+            if (bsGrid) {
+                if (bestSellers.length === 0) {
+                    bsGrid.innerHTML = '<div class="empty-section-msg">لا توجد منتجات حالياً 🏆</div>';
+                } else {
+                    bsGrid.innerHTML = bestSellers.map(buildCardHTML).join('');
+                }
+            }
         }
 
         function displaySpecialOffers() {
             const grid = document.getElementById('specialOffersGrid');
             if (grid) grid.innerHTML = specialOffers.map(buildCardHTML).join('');
-        }
-
-        function displayLuxuryVouchers() {
-            const grid = document.getElementById('luxuryVouchersGrid');
-            if (grid) grid.innerHTML = luxuryVouchers.map(buildCardHTML).join('');
         }
 
         function renderNewOffers() {
@@ -1030,13 +969,12 @@
         function handleSearch() {
             const q = document.getElementById('searchInput').value.trim().toLowerCase();
             if (!q) {
-                ['section-special-offers', 'section-luxury', 'section-services', 'section-tots', 'section-bestsellers', 'section-fcx2', 'section-fc'].forEach(function(id) {
+                ['section-special-offers', 'section-services', 'section-tots', 'section-bestsellers', 'section-fcx2', 'section-fc'].forEach(function(id) {
                     const el = document.getElementById(id);
                     if (el) el.style.display = '';
                 });
                 displayProducts();
                 displaySpecialOffers();
-                displayLuxuryVouchers();
                 renderNewOffers();
                 return;
             }
@@ -1052,7 +990,7 @@
             } else {
                 grid.innerHTML = filtered.map(buildCardHTML).join('');
             }
-            ['section-special-offers', 'section-luxury', 'section-services', 'section-tots', 'section-bestsellers', 'section-fcx2', 'section-fc'].forEach(function(id) {
+            ['section-special-offers', 'section-services', 'section-tots', 'section-bestsellers', 'section-fcx2', 'section-fc'].forEach(function(id) {
                 const el = document.getElementById(id);
                 if (el) el.style.display = 'none';
             });
@@ -1190,7 +1128,6 @@
             currentSingleProduct = null;
             displayProducts();
             displaySpecialOffers();
-            displayLuxuryVouchers();
             renderNewOffers();
             renderTickerItems();
             const url = new URL(window.location);
@@ -1242,7 +1179,6 @@
             } else {
                 displayProducts();
                 displaySpecialOffers();
-                displayLuxuryVouchers();
                 renderNewOffers();
                 renderTickerItems();
                 if (document.getElementById('searchInput').value.trim()) handleSearch();
@@ -1378,7 +1314,7 @@
             try {
                 loadSavedTheme();
                 loadSavedLang();
-            } catch(e) { console.log('Init error:', e); }
+            } catch (e) { console.log('Init error:', e); }
 
             setTimeout(function() {
                 document.getElementById('splashScreen').classList.add('hide');
@@ -1386,7 +1322,7 @@
                     if (!localStorage.getItem('welcomed')) {
                         setTimeout(function() {
                             document.getElementById('welcomeNotif').classList.add('show');
-                            try { localStorage.setItem('welcomed', 'true'); } catch(e){}
+                            try { localStorage.setItem('welcomeNotif', 'true'); } catch(e){}
                             setTimeout(function() { document.getElementById('welcomeNotif').classList.remove('show'); }, 6000);
                         }, 500);
                     }
@@ -1396,7 +1332,6 @@
             try {
                 displayProducts();
                 displaySpecialOffers();
-                displayLuxuryVouchers();
                 renderNewOffers();
                 renderTickerItems();
                 updateCartCount();
